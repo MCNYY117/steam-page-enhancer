@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>SteamCompanion</RootNamespace>
+    <AssemblyName>SteamCompanion</AssemblyName>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Version>2.1.0</Version>
+    <Product>Steam 网页增强</Product>
+    <Description>把创意工坊大图修复与 Steam 历史最低价标签载入 Steam 内置浏览器</Description>
+    <Company>Local</Company>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SteamCompanion.Core\SteamCompanion.Core.csproj" />
+    <Resource Include="Assets\app.ico" />
+    <EmbeddedResource Include="Scripts\WorkshopFix.js" LogicalName="SteamCompanion.Scripts.WorkshopFix.js" />
+    <EmbeddedResource Include="Scripts\StoreContext.js" LogicalName="SteamCompanion.Scripts.StoreContext.js" />
+    <EmbeddedResource Include="Scripts\StorePriceInject.js" LogicalName="SteamCompanion.Scripts.StorePriceInject.js" />
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+</Project>
